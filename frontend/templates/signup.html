@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Vulnerable Web App</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title">Vulnerable Web App <span>Security Lab</span></div>
+    <div class="header-logos">
+      <img src="/static/images/PUCIT_Logo.png" alt="PUCIT">
+      <img src="/static/images/logixzone-logo.png" alt="LogixZone">
+    </div>
+  </header>
+
+  <div class="auth-container">
+    <section class="auth-left">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="auth-left-content">
+        <span class="badge">Security Lab</span>
+        <h1>Join the Lab</h1>
+        <p class="auth-description">Create an account to start discovering, exploiting, and fixing real web vulnerabilities.</p>
+        <ul class="feature-list">
+          <li>Exploit 8 intentional vulnerabilities</li>
+          <li>Analyze root causes in real code</li>
+          <li>Learn how to fix each flaw</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="auth-right">
+      <div class="auth-form">
+        <h2 class="form-title">Create Account</h2>
+        <p class="form-subtitle">Register to get access to the security lab</p>
+
+        <form id="signup-form" method="POST" action="/signup">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" name="confirm_password" id="confirm_password" required autocomplete="new-password">
+            <div id="password-error" class="field-error"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("signup-form");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+    const passwordError = document.getElementById("password-error");
+
+    function clearMismatch() {
+      passwordError.textContent = "";
+      confirmPassword.classList.remove("input-error");
+    }
+
+    form.addEventListener("submit", (e) => {
+      if (password.value !== confirmPassword.value) {
+        e.preventDefault();
+        passwordError.textContent = "Passwords do not match";
+        confirmPassword.classList.add("input-error");
+      }
+    });
+
+    password.addEventListener("input", clearMismatch);
+    confirmPassword.addEventListener("input", clearMismatch);
+  </script>
+</body>
+</html>

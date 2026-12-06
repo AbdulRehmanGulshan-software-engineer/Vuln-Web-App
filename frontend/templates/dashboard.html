@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Vulnerable Web App</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="dashboard-body">
+  <header class="app-header">
+    <div class="app-title">Vulnerable Web App <span>Security Lab</span></div>
+    <div class="header-logos">
+      <img src="/static/images/PUCIT_Logo.png" alt="PUCIT">
+      <img src="/static/images/logixzone-logo.png" alt="LogixZone">
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Security Vulnerability Lab</h1>
+        <p>Find, exploit, and understand real web vulnerabilities</p>
+      </div>
+      <div class="hero-user">
+        <span class="user-label">Logged in as <strong>{{username}}</strong></span>
+        <a href="/logout" class="btn-logout">Logout</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="dashboard-content">
+    <section class="mission-card">
+      <h2 class="section-title">Your Mission</h2>
+      <p>Hello {{username}}, this application contains 8 intentional security vulnerabilities. Your task is to find each one, exploit it, and understand how to mitigate it.</p>
+    </section>
+
+    <h3 class="section-label">Vulnerabilities to Discover</h3>
+    <div class="vuln-grid">
+      <article class="vuln-card">
+        <span class="tag tag-sqli">SQLi</span>
+        <h4>SQL Injection</h4>
+        <p>Bypass the login form without knowing a password.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-xss">XSS</span>
+        <h4>Stored XSS</h4>
+        <p>Make a script run every time your username is displayed.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-xss">XSS</span>
+        <h4>Reflected XSS</h4>
+        <p>Craft a link that runs a script when it is opened.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-session">Session</span>
+        <h4>Session Hijacking</h4>
+        <p>Reuse another user's session to access their dashboard.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-crypto">Crypto</span>
+        <h4>Weak Password Storage</h4>
+        <p>Recover plaintext passwords from their stored hashes.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-exposed">Exposed</span>
+        <h4>Exposed Database</h4>
+        <p>Obtain the application's database without logging in.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-brute">Brute Force</span>
+        <h4>No Rate Limiting</h4>
+        <p>Guess credentials with unlimited automated attempts.</p>
+      </article>
+      <article class="vuln-card">
+        <span class="tag tag-csrf">CSRF</span>
+        <h4>Cross-Site Request Forgery</h4>
+        <p>Trigger actions from another site on a user's behalf.</p>
+      </article>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div>
+          <h4>Find</h4>
+          <p>Read the source code and locate each vulnerability.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div>
+          <h4>Exploit</h4>
+          <p>Use the running app to prove the flaw is real.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div>
+          <h4>Mitigate</h4>
+          <p>Fix the code and verify the attack no longer works.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
