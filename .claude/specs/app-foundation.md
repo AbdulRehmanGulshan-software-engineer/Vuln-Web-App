@@ -200,7 +200,6 @@ Transitions: `box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease
   <div class="header-logos">
     <img src="/static/images/PUCIT_Logo.png" alt="PUCIT">
     <img src="/static/images/logixzone-logo.png" alt="LogixZone">
-    <img src="/static/images/<third-logo>.png" alt="...">   <!-- see §17, GAP-02 -->
   </div>
 </header>
 ```
@@ -214,7 +213,7 @@ Transitions: `box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease
 | Shadow | Header shadow (§5.1.6) |
 | Layout | `display: flex; align-items: center; justify-content: space-between; padding: 0 2rem;` |
 | App title | left side, 1.2rem, 800, `#1a237e`. The inner `<span>` is 400 weight, `#64748b`, with a 0.4rem left margin |
-| Logos | right side, `display: flex; gap: 0.75rem;` each `<img>` is `width: 54px; height: 54px; object-fit: contain;` |
+| Logos | right side, exactly **two** logos (PUCIT, then LogixZone), `display: flex; gap: 0.75rem;` each `<img>` is `width: 54px; height: 54px; object-fit: contain;` |
 
 ### 5.3 Login Page (`login.html`)
 
@@ -659,6 +658,6 @@ After registering a user and restarting the server, the user can log in successf
 | ID | Topic | What the docs say | Implementation reality / decision |
 |----|-------|-------------------|-----------------------------------|
 | GAP-01 | **Login response format** | PRD FR-2 and TDD §3.3.2 step 9 say login "redirects to `/welcome`". TDD §3.1.3 lists `login()` output as "RedirectResponse or JSONResponse", and TDD §3.2.1 says login is "client-side AJAX". | A server redirect is incompatible with a fetch-based form that must show errors inline. **Decision:** login always returns JSON (§6.2), and the client performs the navigation. The "redirect" in the docs is a client-side redirect. |
-| GAP-02 | **Header logo count** | The design requirement is three organizational logos (54×54) in the header. TDD §3.2.1 names only two organizations (PUCIT, LogixZone), and `frontend/static/images/` contains only `PUCIT_Logo.png` (321×360) and `logixzone-logo.png` (145×143). | **The third logo asset is missing.** The layout reserves three 54×54 slots. Until the third image is supplied, the header renders the two available logos. Action: obtain the third logo file and its alt text. |
+| GAP-02 | **Header logo count** | The original design brief called for three organizational logos in the header. TDD §3.2.1 names only two organizations (PUCIT, LogixZone), and `frontend/static/images/` contains only `PUCIT_Logo.png` (321×360) and `logixzone-logo.png` (145×143). | **Resolved (product owner decision):** the header shows exactly **two** 54×54 logos, PUCIT and LogixZone. No third logo slot is reserved. |
 | GAP-03 | **Project layout and runtime** | TDD §6.5 and §11.2 place code under `backend/app/` with `backend/pyproject.toml` and run `python app/main.py`. Both documents state Python 3.9+. | This repository has `pyproject.toml` and `uv.lock` at the **repository root** with `requires-python >= 3.14`, and `frontend/templates/` does not exist yet. **Decision:** the application package lives at the repository root level beside `frontend/`, templates are created under `frontend/templates/`, the DB file (`vulnerable_app.db`) is resolved relative to the repository root rather than the process working directory, and the minimum runtime is the one pinned in `pyproject.toml`. |
 | GAP-04 | **Undocumented error and edge behavior** | Neither document defines the response for empty search queries, empty form fields, missing templates, DB files deleted at runtime, or the `/search` output markup and matching rules (beyond "username and email"). TDD §3.1.3 only says there is "no input validation beyond checking fields are non-null". | **Decision:** behavior is defined in FR-04, FR-05, §6, §7, and EC-02 to EC-07 of this document (400 for empty input, 500 for a missing template, on-demand DB recreation, case-insensitive substring search, specific markup and messages). These choices are new and must be treated as the reference for tests. |
